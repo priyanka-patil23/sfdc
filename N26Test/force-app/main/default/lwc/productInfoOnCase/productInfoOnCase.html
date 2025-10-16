@@ -1,0 +1,26 @@
+<template>
+    <lightning-card title="Product Pricing Information" icon-name="standard:product">
+        <div class="slds-p-around_small">
+            <template if:true={isLoading}>
+                <lightning-spinner size="small" alternative-text="Loading"></lightning-spinner>
+            </template>
+
+            <template if:true={hasData}>
+                <p><strong>Product:</strong> {productInfo.product}</p>
+                <p><strong>Country:</strong> {productInfo.country}</p>
+                <p><strong>Monthly Fee:</strong> €{productInfo.monthlyFee}</p>
+                <p><strong>ATM Fee (Other Currencies):</strong> {productInfo.atmFeeOtherCurrencies}</p>
+                <p><strong>Plan Fee:</strong> {productInfo.planFeePercent}%</p>
+                <p><strong>Card Replacement Cost:</strong> €{productInfo.cardReplacementCost}</p>
+            </template>
+
+            <template if:true={hasMessage}>
+                <div class="slds-text-color_weak">{productInfo.message}</div>
+            </template>
+
+            <template if:true={error}>
+                <div class="slds-text-color_error">Error: {error}</div>
+            </template>
+        </div>
+    </lightning-card>
+</template>
