@@ -4,13 +4,10 @@
  * Purpose:
  *  Retrieves pricing details for a given Product and Country
  *  by querying Custom Metadata (Product_Pricing__mdt).
- *
- *  This version removes the 'DEFAULT' country fallback logic,
- *  meaning pricing must exist for an exact Product–Country pair.
- *
+ *  
  * Design Notes:
  *  - No in-memory cache (each call performs one SOQL query).
- *  - No fallback. If a matching record isn’t found, a clear message is returned.
+ *  - If a matching record isn’t found, a clear message is returned.
  *  - Designed for direct use by the ProductInfoController, which
  *    serves the LWC component on Case record pages.
  *
